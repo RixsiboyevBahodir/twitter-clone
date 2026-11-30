@@ -1,9 +1,4 @@
-import {
-  FaHeart,
-  FaRegBookmark,
-  FaRegComment,
-  FaUserCircle,
-} from "react-icons/fa";
+import { FaHeart, FaRegBookmark, FaUserCircle } from "react-icons/fa";
 import { FiHeart } from "react-icons/fi";
 import { LuRepeat2 } from "react-icons/lu";
 import { MdBarChart, MdVerified } from "react-icons/md";
@@ -18,9 +13,10 @@ import { usePostsRepostGetQuery } from "../../apiSlice/posts/postsRepostGetApi";
 import { usePostsRepostMutation } from "../../apiSlice/posts/postsRepostApi";
 import { usePostsUnrepostMutation } from "../../apiSlice/posts/postsUnrepostApi";
 import { BiRepeat } from "react-icons/bi";
+import PostCommentDropdown from "./PostCommentDropdown";
 
 interface IPostProps {
-  post: PostCardData;
+  post: PostCardData & { created_at?: string };
 }
 
 export default function Post({ post }: IPostProps) {
@@ -120,10 +116,15 @@ export default function Post({ post }: IPostProps) {
             />
           ))}
         <div className="flex justify-between pt-3 text-[#444]">
-          <button className="flex items-center gap-2 hover:text-blue-500 cursor-pointer transition-all duration-200">
-            <FaRegComment className="text-[16px]" />
-            <span className="text-[13px]">{post.comments_count}</span>
-          </button>
+          <PostCommentDropdown
+            postId={post.id}
+            count={post.comments_count}
+            avatar={post.avatar ?? ""}
+            username={post.username}
+            name={post.name}
+            text={post.text}
+            createdAt={post.created_at}
+          />
           <button
             className="flex items-center gap-2 hover:text-green-500 cursor-pointer transition-all duration-200"
             onClick={handleRepost}

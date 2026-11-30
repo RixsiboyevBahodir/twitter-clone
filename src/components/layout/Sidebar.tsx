@@ -65,7 +65,7 @@ export default function Sidebar() {
           <FaRegCircleUser className="text-2xl" />
           <p className="font-medium text-[17px]">Profile</p>
         </NavLink>
-        <span className="flex items-center gap-5 p-2">
+        <span className="flex items-center gap-5 p-2 cursor-pointer">
           <CgMoreO className="text-2xl" />
           <p className="font-medium text-[17px]">More</p>
         </span>

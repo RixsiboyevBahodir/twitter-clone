@@ -110,7 +110,7 @@ export default function CreatePostModal() {
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
       <AlertDialogTrigger
         render={
-          <Button className="w-full rounded-full bg-black py-6 text-base font-bold text-white hover:bg-black/80">
+          <Button className="w-full rounded-full bg-black py-6 text-base font-bold text-white hover:bg-black/80 cursor-pointer">
             Post
           </Button>
         }
