@@ -58,6 +58,13 @@ export interface UserProfileResponse extends UserSummary {
   posts: PostResponse | PostResponse[];
 }
 
+export interface UserByIdResponse extends UserSummary {
+  created_at?: string;
+  followers_count?: number;
+  following_count?: number;
+  posts_count?: number;
+}
+
 export type ProfileModalUser = Pick<
   UserProfileResponse,
   "name" | "username" | "bio" | "phone" | "is_verified"

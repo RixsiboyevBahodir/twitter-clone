@@ -14,6 +14,7 @@ import { usePostsRepostMutation } from "../../apiSlice/posts/postsRepostApi";
 import { usePostsUnrepostMutation } from "../../apiSlice/posts/postsUnrepostApi";
 import { BiRepeat } from "react-icons/bi";
 import PostCommentDropdown from "./PostCommentDropdown";
+import { Link } from "react-router-dom";
 
 interface IPostProps {
   post: PostCardData & { created_at?: string };
@@ -21,7 +22,7 @@ interface IPostProps {
 
 export default function Post({ post }: IPostProps) {
   const isVideo = post.media_type?.startsWith("video") ?? false;
-  const username = useAuthStore((state) => state.user?.username);
+  const user = useAuthStore((state) => state.user);
 
   const [postUnlikeId, { isLoading: isUnliking }] = usePostsUnlikeMutation();
   const [postLikeId, { isLoading: isLiking }] = usePostsLikeMutation();
@@ -30,8 +31,8 @@ export default function Post({ post }: IPostProps) {
     isFetching: isFetchingLikes,
     refetch: refetchLike,
   } = usePostsLikesGetQuery(post.id);
-  const isLiked = username
-    ? (likes?.usernames.includes(username) ?? false)
+  const isLiked = user?.username
+    ? (likes?.usernames.includes(user?.username) ?? false)
     : false;
 
   const [postRepostId, { isLoading: isReposting }] = usePostsRepostMutation();
@@ -42,8 +43,8 @@ export default function Post({ post }: IPostProps) {
     refetch: refetchReposts,
   } = usePostsRepostGetQuery(post.id);
 
-  const isReposts = username
-    ? (reposts?.usernames.includes(username) ?? false)
+  const isReposts = user?.username
+    ? (reposts?.usernames.includes(user?.username) ?? false)
     : false;
 
   const handleLike = async () => {
@@ -74,24 +75,28 @@ export default function Post({ post }: IPostProps) {
 
   return (
     <div className="flex gap-2 p-4 border-b hover:bg-gray-50 transition-all duration-200 cursor-pointer">
-      {post.avatar ? (
-        <img
-          src={post.avatar}
-          alt=""
-          className="size-10 shrink-0 rounded-full object-cover"
-        />
-      ) : (
-        <FaUserCircle className="shrink-0 text-4xl" />
-      )}
+      <Link to={`/user/${post.user_id}`}>
+        {post.avatar ? (
+          <img
+            src={post.avatar}
+            alt=""
+            className="size-10 shrink-0 rounded-full object-cover"
+          />
+        ) : (
+          <FaUserCircle className="shrink-0 text-4xl" />
+        )}
+      </Link>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between w-full">
-          <div className="flex items-center gap-1">
-            <p className="text-[14px] font-semibold">{post.name}</p>
-            {post.is_verified ? (
-              <MdVerified className="text-blue-500 text-[15px]" />
-            ) : null}
-            <p className="font-light text-[13px]">@{post.username}</p>
-          </div>
+          <Link to={`/user/${post.user_id}`}>
+            <div className="flex items-center gap-1">
+              <p className="text-[14px] font-semibold">{post.name}</p>
+              {post.is_verified ? (
+                <MdVerified className="text-blue-500 text-[15px]" />
+              ) : null}
+              <p className="font-light text-[13px]">@{post.username}</p>
+            </div>
+          </Link>
           <PostDropdownMenu
             postId={post.id}
             userId={post.user_id}
@@ -129,7 +134,7 @@ export default function Post({ post }: IPostProps) {
             className="flex items-center gap-2 hover:text-green-500 cursor-pointer transition-all duration-200"
             onClick={handleRepost}
             disabled={
-              !username || isFetchingRepost || isReposting || isUnrepost
+              !user?.username || isFetchingRepost || isReposting || isUnrepost
             }
           >
             {isReposts ? (
@@ -144,7 +149,9 @@ export default function Post({ post }: IPostProps) {
           <button
             className="flex items-center gap-2 hover:text-red-500 cursor-pointer transition-all duration-200"
             onClick={handleLike}
-            disabled={!username || isFetchingLikes || isUnliking || isLiking}
+            disabled={
+              !user?.username || isFetchingLikes || isUnliking || isLiking
+            }
           >
             {isLiked ? (
               <FaHeart className="text-red-600 text-[16px]" />

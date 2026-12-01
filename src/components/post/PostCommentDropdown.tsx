@@ -13,6 +13,8 @@ import {
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
 import { usePostsCommentQuery } from "../../apiSlice/posts/postsCommentApi";
+import { useCreateCommentMutation } from "../../apiSlice/posts/createCommentApi";
+import { Toast } from "@base-ui/react";
 
 interface CommentItem {
   id: number | string;
@@ -112,6 +114,13 @@ export default function PostCommentDropdown({
   const mediaUrlValue = mediaUrl.trim();
   const canPost = content.trim().length > 0 || mediaUrlValue.length > 0;
   const [isOpen, setIsOpen] = useState(false);
+  const toastManager = Toast.useToastManager();
+
+  const { data, isFetching, refetch } = usePostsCommentQuery(postId, {
+    skip: !isOpen,
+  });
+
+  const [commentData, { isLoading }] = useCreateCommentMutation();
 
   const resizeCommentInput = () => {
     const textarea = textareaRef.current;
@@ -121,10 +130,6 @@ export default function PostCommentDropdown({
     textarea.style.height = `${Math.min(Math.max(textarea.scrollHeight, 44), 96)}px`;
     textarea.style.overflowY = textarea.scrollHeight > 96 ? "auto" : "hidden";
   };
-
-  const { data, isFetching } = usePostsCommentQuery(postId, {
-    skip: !isOpen,
-  });
 
   const comments = getCommentItems(data);
   const handleEmojiSelect = (emoji: { emoji: string }) => {
@@ -149,14 +154,28 @@ export default function PostCommentDropdown({
     });
   };
 
-  const handleCreateComment = () => {
+  const handleCreateComment = async () => {
     if (!canPost) return;
 
-    console.log({
-      postId,
-      text: content.trim(),
-      ...(mediaUrlValue ? { media_url: mediaUrlValue } : {}),
-    });
+    try {
+      await commentData({
+        postId,
+        text: content.trim(),
+        media_url: mediaUrlValue,
+      }).unwrap();
+      await refetch();
+      setContent("");
+      toastManager.add({
+        title: "create post",
+        type: "success",
+      });
+    } catch (error) {
+      console.log(error);
+      toastManager.add({
+        title: "error is comment",
+        type: "error",
+      });
+    }
   };
 
   return (
@@ -192,7 +211,8 @@ export default function PostCommentDropdown({
             aria-label="Close comments"
             variant="ghost"
             size="icon"
-            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full"
+            className="absolute left-3 top-3"
+            onClick={()=>!isOpen}
           >
             <X className="size-5" />
           </AlertDialogCancel>
@@ -401,7 +421,7 @@ export default function PostCommentDropdown({
               type="button"
               size="icon"
               aria-label="Post comment"
-              disabled={!canPost}
+              disabled={isLoading || !canPost}
               onClick={handleCreateComment}
               className="size-10 rounded-full bg-sky-500 text-white hover:bg-sky-600"
             >

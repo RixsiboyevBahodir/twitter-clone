@@ -1,17 +1,22 @@
+import { skipToken } from "@reduxjs/toolkit/query";
 import { NavLink, Outlet } from "react-router-dom";
 import { Input } from "../../components/ui/input";
 import { FaUserCircle } from "react-icons/fa";
 import { MdOutlineAddPhotoAlternate } from "react-icons/md";
 import { useGetPostsQuery } from "../../apiSlice/posts/postsApi";
+import useAuthStore from "../../store/authLocalStorage";
 
 export default function Home() {
+  const accessToken = useAuthStore((state) => state.token?.access_token);
   const tabClassName = ({ isActive }: { isActive: boolean }) =>
     `flex-1 border-b-2 px-4 py-4 text-center font-medium transition-colors ${
       isActive
         ? "border-sky-500 text-black"
         : "border-transparent text-gray-500 hover:bg-gray-100"
     }`;
-  const { data: posts } = useGetPostsQuery();
+  const { data: posts, isError } = useGetPostsQuery(
+    accessToken ? undefined : skipToken,
+  );
   return (
     <div>
       <nav className="flex border-b sticky top-0 bg-[#ffffffd7] backdrop-blur-sm">
@@ -34,7 +39,11 @@ export default function Home() {
         </button>
       </div>
       <p className="text-center text-blue-500 py-4 border-b font-normal">
-        Show {posts?.length} posts
+        {!accessToken
+          ? "Log in to view posts"
+          : isError
+            ? "Failed to load posts"
+            : `Show ${posts?.length ?? 0} posts`}
       </p>
       <main>
         <Outlet />

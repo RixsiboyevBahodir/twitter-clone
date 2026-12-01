@@ -1,4 +1,3 @@
-import { skipToken } from "@reduxjs/toolkit/query";
 import useAuthStore from "../../../store/authLocalStorage";
 import { useUserFollowersQuery } from "../../../apiSlice/user/userFollowersApi";
 import UserCard from "../../../components/ui/UserCard";
@@ -6,6 +5,7 @@ import UserCard from "../../../components/ui/UserCard";
 export default function FollowersUser() {
   const userId = useAuthStore((state) => state.user?.id);
   const { data, isLoading, isError } = useUserFollowersQuery(userId!);
+  console.log(data);
 
   if (isLoading) return <p>Loading followers...</p>;
   if (isError) return <p>Failed to load followers.</p>;

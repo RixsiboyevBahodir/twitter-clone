@@ -8,7 +8,7 @@ import Chat from "../pages/chat/Chat";
 import Calls from "../pages/calls/Calls";
 import Grok from "../pages/grok/Grok";
 import History from "../pages/history/History";
-import Profile from "../pages/profile/Profile";
+import Profile from "../pages/profile/MeProfile";
 import Foryou from "../pages/home/pages/foryou/Foryou";
 import Following from "../pages/home/pages/following/Following";
 import Explore from "../pages/explore/Explore";
@@ -25,12 +25,15 @@ import Reposts from "../pages/profile/pages/Reposts";
 import FollowersUser from "../pages/profile/pages/FollowersUser";
 import FollowingUser from "../pages/profile/pages/FollowingUser";
 import ProfileOutlet from "../pages/profile/ProfileOutlet";
+import User from "../pages/user/User";
+import MeProfile from "../pages/profile/MeProfile";
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="*" element={<NotFound />} />
       <Route element={<MainLayout />}>
+        <Route path="/user/:id" element={<User />} />
         <Route path="/" element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<Home />}>
           <Route index element={<Navigate to="foryou" replace />} />
@@ -50,7 +53,7 @@ export default function AppRouter() {
         <Route path="/history" element={<History />} />
         <Route path="/profile" element={<ProfileOutlet />}>
           <Route index element={<Navigate to="main" replace />} />
-          <Route path="main" element={<Profile />}>
+          <Route path="main" element={<MeProfile/>}>
             <Route index element={<Navigate to="posts" replace />} />
             <Route path="posts" element={<Posts />} />
             <Route path="reposts" element={<Reposts />} />
