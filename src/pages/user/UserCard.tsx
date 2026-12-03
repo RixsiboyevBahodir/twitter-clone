@@ -2,7 +2,13 @@ import { FaUserCircle } from "react-icons/fa";
 import { MdVerified } from "react-icons/md";
 import type { UserSummary } from "../../type/userTypes";
 
-export default function UserCard({ user }: { user: UserSummary }) {
+export default function UserCard({
+  user,
+  actionLabel = "Follow",
+}: {
+  user: UserSummary;
+  actionLabel?: "Follow" | "Messenger";
+}) {
   return (
     <div className="flex gap-3 border-b py-2">
       <FaUserCircle className="mt-0.5 size-12 shrink-0 text-gray-700" />
@@ -18,7 +24,7 @@ export default function UserCard({ user }: { user: UserSummary }) {
             </p>
           </div>
           <button className="shrink-0 whitespace-nowrap rounded-full bg-black px-5 py-2 text-sm font-bold text-white transition-colors hover:bg-gray-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
-            Follow
+            {actionLabel}
           </button>
         </div>
         <p className="mt-2 text-[14px] leading-5 text-gray-900 font-redaction">

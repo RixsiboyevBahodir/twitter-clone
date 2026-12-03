@@ -8,7 +8,6 @@ import Chat from "../pages/chat/Chat";
 import Calls from "../pages/calls/Calls";
 import Grok from "../pages/grok/Grok";
 import History from "../pages/history/History";
-import Profile from "../pages/profile/MeProfile";
 import Foryou from "../pages/home/pages/foryou/Foryou";
 import Following from "../pages/home/pages/following/Following";
 import Explore from "../pages/explore/Explore";
@@ -20,20 +19,25 @@ import Entertainment from "../pages/explore/pages/Entertainment";
 import Login from "../pages/auth/login/Login";
 import CreateUser from "../pages/auth/register/CreateUser";
 import NotFound from "../pages/notFound/NotFound";
-import Posts from "../pages/profile/pages/Posts";
-import Reposts from "../pages/profile/pages/Reposts";
-import FollowersUser from "../pages/profile/pages/FollowersUser";
-import FollowingUser from "../pages/profile/pages/FollowingUser";
+import Posts from "../pages/user/page/Posts";
+import Reposts from "../pages/user/page/Reposts";
 import ProfileOutlet from "../pages/profile/ProfileOutlet";
 import User from "../pages/user/User";
 import MeProfile from "../pages/profile/MeProfile";
+import Followers from "../pages/user/Followers";
+import UserFollowing from "../pages/user/Following";
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="*" element={<NotFound />} />
       <Route element={<MainLayout />}>
-        <Route path="/user/:id" element={<User />} />
+        <Route path="/user/:id" element={<User />}>
+          <Route path="posts" element={<Posts />} />
+          <Route path="reposts" element={<Reposts />} />
+        </Route>
+        <Route path="/user/:id/followers" element={<Followers />} />
+        <Route path="/user/:id/following" element={<UserFollowing />} />
         <Route path="/" element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<Home />}>
           <Route index element={<Navigate to="foryou" replace />} />
@@ -53,13 +57,11 @@ export default function AppRouter() {
         <Route path="/history" element={<History />} />
         <Route path="/profile" element={<ProfileOutlet />}>
           <Route index element={<Navigate to="main" replace />} />
-          <Route path="main" element={<MeProfile/>}>
+          <Route path="main" element={<MeProfile />}>
             <Route index element={<Navigate to="posts" replace />} />
             <Route path="posts" element={<Posts />} />
             <Route path="reposts" element={<Reposts />} />
           </Route>
-          <Route path="following" element={<FollowingUser />} />
-          <Route path="followers" element={<FollowersUser />} />
         </Route>
       </Route>
       <Route element={<MainLayout showRightSidebar={false} />}>
