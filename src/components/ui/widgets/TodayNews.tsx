@@ -1,4 +1,3 @@
-import React from "react";
 import { GrClose } from "react-icons/gr";
 import { FaUserCircle } from "react-icons/fa";
 

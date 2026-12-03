@@ -1,4 +1,3 @@
-import React from "react";
 import useAuthStore from "../../../store/authLocalStorage";
 import { useUserRepostsQuery } from "../../../apiSlice/user/userRepostsApi";
 import Post from "../../../components/post/Post";

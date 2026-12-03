@@ -1,4 +1,3 @@
-import React from "react";
 import { Input } from "../../components/ui/input";
 import { IoSearchOutline } from "react-icons/io5";
 import { NavLink, Outlet } from "react-router-dom";

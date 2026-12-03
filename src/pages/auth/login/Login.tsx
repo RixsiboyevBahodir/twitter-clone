@@ -15,7 +15,7 @@ import { Toast } from "@base-ui/react/toast";
 import useAuthStore from "../../../store/authLocalStorage";
 
 export default function Login() {
-  const [loginMutation, isLodading] = useLoginMutation();
+  const [loginMutation] = useLoginMutation();
   const toastManager = Toast.useToastManager();
   const { setCredentials } = useAuthStore();
 

@@ -19,7 +19,7 @@ interface ICreateUser {
 }
 
 export default function CreateUser() {
-  const [register, { isLoading: isLoading }] = useRegisterMutation();
+  const [register] = useRegisterMutation();
   const toastManager = Toast.useToastManager();
   const { setCredentials } = useAuthStore();
 
