@@ -33,6 +33,7 @@ export default function AppRouter() {
       <Route path="*" element={<NotFound />} />
       <Route element={<MainLayout />}>
         <Route path="/user/:id" element={<User />}>
+          <Route index element={<Navigate to="posts" replace />} />
           <Route path="posts" element={<Posts />} />
           <Route path="reposts" element={<Reposts />} />
         </Route>

@@ -116,9 +116,11 @@ export default function Profile({
           </NavLink>
         </div>
       )}
-      <div>
-        <Outlet />
-      </div>
+      {isOwnProfile && (
+        <div>
+          <Outlet />
+        </div>
+      )}
     </div>
   );
 }

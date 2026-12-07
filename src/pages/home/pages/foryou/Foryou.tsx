@@ -1,23 +1,24 @@
-import { skipToken } from "@reduxjs/toolkit/query";
 import { useGetPostsQuery } from "../../../../apiSlice/posts/postsApi";
 import Post from "../../../../components/post/Post";
-import useAuthStore from "../../../../store/authLocalStorage";
 
 export default function Foryou() {
-  const accessToken = useAuthStore((state) => state.token?.access_token);
-  const { data, isLoading, isError } = useGetPostsQuery(
-    accessToken ? undefined : skipToken,
-  );
+  const { data, isLoading, isError } = useGetPostsQuery();
 
-  if (!accessToken) return <p className="p-4">Log in to view posts.</p>;
+  console.log(data)
+
   if (isLoading) return <p className="p-4">Loading posts...</p>;
   if (isError) return <p className="p-4">Failed to load posts.</p>;
 
   return (
     <div>
-      {data?.map((post) => (
-        <Post key={post.id} post={post} />
-      ))}
+      <p className="text-center text-blue-500 py-4 border-b font-normal">
+        {`Show ${data?.length ?? "impossible"} posts`}
+      </p>
+      <div>
+        {data?.map((post) => (
+          <Post key={post.id} post={post} />
+        ))}
+      </div>
     </div>
   );
 }
