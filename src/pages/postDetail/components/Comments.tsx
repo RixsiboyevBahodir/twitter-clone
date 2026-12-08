@@ -1,7 +1,6 @@
 import { FaUserCircle } from "react-icons/fa";
 import type { PostsCommentResponse } from "../../../type/commentTypes";
 import { MdVerified } from "react-icons/md";
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
 
 interface CommentsProps {
   data?: PostsCommentResponse;
