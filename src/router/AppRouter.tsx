@@ -26,6 +26,7 @@ import User from "../pages/user/User";
 import MeProfile from "../pages/profile/MeProfile";
 import Followers from "../pages/user/Followers";
 import UserFollowing from "../pages/user/Following";
+import PostDetail from "../pages/postDetail/PostDetail ";
 
 export default function AppRouter() {
   return (
@@ -64,6 +65,7 @@ export default function AppRouter() {
             <Route path="reposts" element={<Reposts />} />
           </Route>
         </Route>
+        <Route path="/posts/:postId" element={<PostDetail/>}/>
       </Route>
       <Route element={<MainLayout showRightSidebar={false} />}>
         <Route path="/chat" element={<Chat />} />

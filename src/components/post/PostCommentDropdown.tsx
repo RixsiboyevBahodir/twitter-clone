@@ -12,7 +12,7 @@ import {
   AlertDialogTrigger,
 } from "../ui/alert-dialog";
 import { Button } from "../ui/button";
-import { usePostsCommentQuery } from "../../apiSlice/posts/postsCommentApi";
+import { usePostCommentQuery } from "../../apiSlice/posts/postCommentApi";
 import { useCreateCommentMutation } from "../../apiSlice/posts/createCommentApi";
 import { Toast } from "@base-ui/react";
 
@@ -80,7 +80,7 @@ function formatCommentDate(value: string | null) {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString(undefined, {
+  return date.toLocaleString("en-GB", {
     month: "short",
     day: "numeric",
     hour: "numeric",
@@ -116,7 +116,7 @@ export default function PostCommentDropdown({
   const [isOpen, setIsOpen] = useState(false);
   const toastManager = Toast.useToastManager();
 
-  const { data, isFetching, refetch } = usePostsCommentQuery(postId, {
+  const { data, isFetching, refetch } = usePostCommentQuery(postId, {
     skip: !isOpen,
   });
 

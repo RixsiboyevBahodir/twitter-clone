@@ -14,13 +14,15 @@ import { usePostsRepostMutation } from "../../apiSlice/posts/postsRepostApi";
 import { usePostsUnrepostMutation } from "../../apiSlice/posts/postsUnrepostApi";
 import { BiRepeat } from "react-icons/bi";
 import PostCommentDropdown from "./PostCommentDropdown";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import type { MouseEvent } from "react";
 
 interface IPostProps {
   post: PostCardData & { created_at?: string };
 }
 
 export default function Post({ post }: IPostProps) {
+  const navigate = useNavigate();
   const isVideo = post.media_type?.startsWith("video") ?? false;
   const user = useAuthStore((state) => state.user);
 
@@ -46,6 +48,11 @@ export default function Post({ post }: IPostProps) {
   const isReposts = user?.username
     ? (reposts?.usernames.includes(user?.username) ?? false)
     : false;
+
+  const handleCardClick = () => {
+    navigate(`/posts/${post.id}`);
+  };
+  const stop = (e: MouseEvent<HTMLElement>) => e.stopPropagation();
 
   const handleLike = async () => {
     try {
@@ -74,8 +81,11 @@ export default function Post({ post }: IPostProps) {
   };
 
   return (
-    <div className="flex gap-2 p-4 border-b hover:bg-gray-50 transition-all duration-200 cursor-pointer">
-      <Link to={`/user/${post.user_id}`}>
+    <div
+      onClick={handleCardClick}
+      className="flex gap-2 p-4 border-b hover:bg-gray-50 transition-all duration-200 cursor-pointer"
+    >
+      <Link to={`/user/${post.user_id}`} onClick={stop}>
         {post.avatar ? (
           <img
             src={post.avatar}
@@ -88,7 +98,7 @@ export default function Post({ post }: IPostProps) {
       </Link>
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between w-full">
-          <Link to={`/user/${post.user_id}`}>
+          <Link to={`/user/${post.user_id}`} onClick={stop}>
             <div className="flex items-center gap-1">
               <p className="text-[14px] font-semibold">{post.name}</p>
               {post.is_verified ? (
@@ -97,13 +107,15 @@ export default function Post({ post }: IPostProps) {
               <p className="font-light text-[13px]">@{post.username}</p>
             </div>
           </Link>
-          <PostDropdownMenu
-            postId={post.id}
-            userId={post.user_id}
-            username={post.username}
-          />
+          <div onClick={stop}>
+            <PostDropdownMenu
+              postId={post.id}
+              userId={post.user_id}
+              username={post.username}
+            />
+          </div>
         </div>
-        <p className="text-[14px] text-[#444] font-redaction whitespace-pre-line">
+        <p className="text-[14px] text-[#444] font-redaction">
           {post.text}
         </p>
         {post.media_url &&
@@ -111,6 +123,7 @@ export default function Post({ post }: IPostProps) {
             <video
               src={post.media_url}
               controls
+              onClick={stop}
               className="mt-2 max-h-96 w-full rounded-2xl bg-black object-contain"
             />
           ) : (
@@ -121,18 +134,23 @@ export default function Post({ post }: IPostProps) {
             />
           ))}
         <div className="flex justify-between pt-3 text-[#444]">
-          <PostCommentDropdown
-            postId={post.id}
-            count={post.comments_count}
-            avatar={post.avatar ?? ""}
-            username={post.username}
-            name={post.name}
-            text={post.text}
-            createdAt={post.created_at}
-          />
+          <div onClick={stop}>
+            <PostCommentDropdown
+              postId={post.id}
+              count={post.comments_count}
+              avatar={post.avatar ?? ""}
+              username={post.username}
+              name={post.name}
+              text={post.text}
+              createdAt={post.created_at}
+            />
+          </div>
           <button
             className="flex items-center gap-2 hover:text-green-500 cursor-pointer transition-all duration-200"
-            onClick={handleRepost}
+            onClick={(e) => {
+              stop(e);
+              handleRepost();
+            }}
             disabled={
               !user?.username || isFetchingRepost || isReposting || isUnrepost
             }
@@ -148,7 +166,10 @@ export default function Post({ post }: IPostProps) {
           </button>
           <button
             className="flex items-center gap-2 hover:text-red-500 cursor-pointer transition-all duration-200"
-            onClick={handleLike}
+            onClick={(e) => {
+              stop(e);
+              handleLike();
+            }}
             disabled={
               !user?.username || isFetchingLikes || isUnliking || isLiking
             }
@@ -160,15 +181,24 @@ export default function Post({ post }: IPostProps) {
             )}
             <span className="text-[13px]">{post.likes_count}</span>
           </button>
-          <button className="flex items-center gap-2 hover:text-blue-500 cursor-pointer transition-all duration-200">
+          <button
+            onClick={stop}
+            className="flex items-center gap-2 hover:text-blue-500 cursor-pointer transition-all duration-200"
+          >
             <MdBarChart className="text-[17px]" />
             <span className="text-[13px]">{post.views_count}</span>
           </button>
           <div className="flex items-center gap-2">
-            <button className="hover:text-blue-500 cursor-pointer transition-all duration-200">
+            <button
+              onClick={stop}
+              className="hover:text-blue-500 cursor-pointer transition-all duration-200"
+            >
               <FaRegBookmark className="text-[16px]" />
             </button>
-            <button className="hover:text-blue-500 cursor-pointer transition-all duration-200">
+            <button
+              onClick={stop}
+              className="hover:text-blue-500 cursor-pointer transition-all duration-200"
+            >
               <RiShare2Line className="text-[18px]" />
             </button>
           </div>
