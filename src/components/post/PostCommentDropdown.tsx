@@ -15,6 +15,10 @@ import { Button } from "../ui/button";
 import { usePostCommentQuery } from "../../apiSlice/posts/postCommentApi";
 import { useCreateCommentMutation } from "../../apiSlice/posts/createCommentApi";
 import { Toast } from "@base-ui/react";
+import type {
+  PostComment,
+  PostsCommentResponse,
+} from "../../type/commentTypes";
 
 interface CommentItem {
   id: number | string;
@@ -27,64 +31,26 @@ interface CommentItem {
   isVerified: boolean;
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
-}
+function getCommentItems(
+  data: PostsCommentResponse | undefined,
+): CommentItem[] {
+  const items: PostComment[] = Array.isArray(data)
+    ? data
+    : (data?.comments ?? data?.data ?? []);
 
-function getString(...values: unknown[]): string | null {
-  return (
-    values.find((value): value is string => typeof value === "string") ?? null
-  );
-}
-
-function getCommentItems(data: unknown): CommentItem[] {
-  let items: unknown[] = [];
-
-  if (Array.isArray(data)) {
-    items = data;
-  } else if (isRecord(data)) {
-    if (Array.isArray(data.comments)) {
-      items = data.comments;
-    } else if (Array.isArray(data.data)) {
-      items = data.data;
-    }
-  }
-
-  return items.filter(isRecord).map((item, index) => {
-    const user = isRecord(item.user) ? item.user : {};
+  return items.map((item, index) => {
     const username =
-      getString(item.username, item.user_name, user.username) ?? "user";
-
+      item.username ?? item.user_name ?? item.user?.username ?? "user";
     return {
-      id:
-        typeof item.id === "number" || typeof item.id === "string"
-          ? item.id
-          : index,
-      name: getString(item.name, item.full_name, user.name, username) ?? "User",
+      id: item.id ?? index,
+      name: item.name ?? item.full_name ?? item.user?.name ?? username,
       username,
-      avatar: getString(item.avatar, item.profile_picture, user.avatar),
-      text: getString(item.text, item.content, item.comment) ?? "",
-      mediaUrl: getString(item.media_url, item.mediaUrl),
-      createdAt: getString(item.created_at, item.createdAt),
-      isVerified: item.is_verified === true || user.is_verified === true,
+      avatar: item.avatar ?? item.profile_picture ?? item.user?.avatar ?? null,
+      text: item.text ?? item.content ?? item.comment ?? "",
+      mediaUrl: item.media_url ?? item.mediaUrl ?? null,
+      createdAt: item.created_at ?? item.createdAt ?? null,
+      isVerified: item.is_verified === true || item.user?.is_verified === true,
     };
-  });
-}
-
-function getMediaType(value: string): "image" | "video" {
-  const path = value.split(/[?#]/, 1)[0].toLowerCase();
-  return path.endsWith(".mp4") ? "video" : "image";
-}
-
-function formatCommentDate(value: string | null) {
-  if (!value) return "";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("en-GB", {
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
   });
 }
 
@@ -212,7 +178,7 @@ export default function PostCommentDropdown({
             variant="ghost"
             size="icon"
             className="absolute left-3 top-3"
-            onClick={()=>!isOpen}
+            onClick={() => !isOpen}
           >
             <X className="size-5" />
           </AlertDialogCancel>
@@ -238,7 +204,7 @@ export default function PostCommentDropdown({
                 <span className="text-slate-500">@{username}</span>
                 {createdAt && (
                   <span className="text-slate-400">
-                    · {formatCommentDate(createdAt)}
+                    · {new Date(createdAt).toLocaleDateString()}
                   </span>
                 )}
               </div>
@@ -286,9 +252,9 @@ export default function PostCommentDropdown({
                       />
                     )}
                     <span className="text-slate-500">@{comment.username}</span>
-                    {formatCommentDate(comment.createdAt) && (
+                    {comment.createdAt && (
                       <span className="text-slate-400">
-                        · {formatCommentDate(comment.createdAt)}
+                        · {new Date(comment.createdAt).toLocaleDateString()}
                       </span>
                     )}
                   </div>
@@ -297,20 +263,13 @@ export default function PostCommentDropdown({
                       {comment.text}
                     </p>
                   )}
-                  {comment.mediaUrl &&
-                    (getMediaType(comment.mediaUrl) === "video" ? (
-                      <video
-                        src={comment.mediaUrl}
-                        controls
-                        className="mt-2 max-h-72 w-full rounded-xl bg-black object-contain"
-                      />
-                    ) : (
-                      <img
-                        src={comment.mediaUrl}
-                        alt="Comment media"
-                        className="mt-2 max-h-72 w-full rounded-xl object-contain"
-                      />
-                    ))}
+                  {comment.mediaUrl && (
+                    <img
+                      src={comment.mediaUrl}
+                      alt="Comment image"
+                      className="mt-2 max-h-72 w-full rounded-xl object-contain"
+                    />
+                  )}
                 </div>
               </article>
             ))}
@@ -320,19 +279,11 @@ export default function PostCommentDropdown({
         <div className="shrink-0 border-t border-slate-200 bg-white px-5 py-3">
           {mediaUrlValue && (
             <div className="relative mb-3 overflow-hidden rounded-xl border border-slate-200">
-              {getMediaType(mediaUrlValue) === "video" ? (
-                <video
-                  src={mediaUrlValue}
-                  controls
-                  className="max-h-44 w-full bg-black object-contain"
-                />
-              ) : (
-                <img
-                  src={mediaUrlValue}
-                  alt="Comment media preview"
-                  className="max-h-44 w-full object-contain"
-                />
-              )}
+              <img
+                src={mediaUrlValue}
+                alt="Comment image preview"
+                className="max-h-44 w-full object-contain"
+              />
               <button
                 type="button"
                 aria-label="Remove media"
@@ -349,7 +300,7 @@ export default function PostCommentDropdown({
                 htmlFor={`comment-media-${postId}`}
                 className="mb-1 block text-sm font-medium text-slate-600"
               >
-                Rasm yoki video havolasi
+                Rasm havolasi
               </label>
               <input
                 ref={mediaUrlInputRef}
@@ -385,7 +336,7 @@ export default function PostCommentDropdown({
               </button>
               <button
                 type="button"
-                aria-label="Add image or video URL"
+                aria-label="Add image URL"
                 aria-expanded={isMediaFieldOpen}
                 onClick={() => {
                   setIsMediaFieldOpen((open) => !open);
@@ -422,7 +373,10 @@ export default function PostCommentDropdown({
               size="icon"
               aria-label="Post comment"
               disabled={isLoading || !canPost}
-              onClick={handleCreateComment}
+              onClick={() => {
+                handleCreateComment();
+                setIsOpen(false);
+              }}
               className="size-10 rounded-full bg-sky-500 text-white hover:bg-sky-600"
             >
               <Send className="size-4" />

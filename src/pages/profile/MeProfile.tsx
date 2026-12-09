@@ -9,11 +9,11 @@ export default function MeProfile() {
     accessToken ? undefined : skipToken,
   );
 
-  console.log(data)
+  console.log(data);
 
   if (!accessToken) return <div>Please log in to view your profile.</div>;
   if (isLoading) return <div>Loading profile...</div>;
-  if (isError) return <div>Failed to load profile.</div>;
+  if (isError || !data) return <div>Failed to load profile.</div>;
 
   return (
     <div>
