@@ -1,6 +1,3 @@
-
 export default function DefaultExplore() {
-  return (
-    <div>DefaultExplore</div>
-  )
+  return <div>DefaultExplore</div>;
 }

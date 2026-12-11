@@ -71,8 +71,6 @@ export default function CreatePostModal() {
         type: "success",
       });
     } catch (error) {
-      console.log(error);
-
       toastManager.add({
         title: "error is create",
         type: "error",

@@ -1,15 +1,39 @@
 import { FaUserCircle } from "react-icons/fa";
 import type { PostComment } from "../../../type/commentTypes";
 import { MdVerified } from "react-icons/md";
-import { HiOutlineDotsHorizontal } from "react-icons/hi";
+import useAuthStore from "../../../store/authLocalStorage";
+import { RiDeleteBin5Line } from "react-icons/ri";
+import { useDeleteCommentMutation } from "../../../apiSlice/posts/deleteCommentApi";
+import { Toast } from "@base-ui/react";
 
 interface CommentsProps {
   data: PostComment;
 }
 
 export default function Comments({ data }: CommentsProps) {
-  console.log(data);
+  const [deleteCommentMutation, { isLoading: isdelete }] =
+    useDeleteCommentMutation();
+  const toastManager = Toast.useToastManager();
+  const userId = useAuthStore((state) => state.user?.id);
   const mediaUrl = data.media_url ?? data.mediaUrl;
+
+  const deleteComment = async (
+    postId: number | string,
+    commentId: number | string,
+  ) => {
+    try {
+      await deleteCommentMutation({ postId, commentId }).unwrap();
+      toastManager.add({
+        title: "You deleted the comment",
+        type: "success",
+      });
+    } catch {
+      toastManager.add({
+        title: "An error occurred while deleting the comment.",
+        type: "error",
+      });
+    }
+  };
 
   return (
     <div>
@@ -31,7 +55,21 @@ export default function Comments({ data }: CommentsProps) {
                   : ""}
               </p>
             </div>
-            <HiOutlineDotsHorizontal className="cursor-pointer" />
+            {userId === data.user_id && (
+              <button
+                type="button"
+                aria-label="Delete comment"
+                disabled={isdelete}
+                onClick={() => {
+                  if (data.post_id != null && data.id != null) {
+                    deleteComment(data.post_id, data.id);
+                  }
+                }}
+                className="text-red-500 disabled:opacity-50"
+              >
+                <RiDeleteBin5Line />
+              </button>
+            )}
           </div>
           <p className="text-[14px] text-[#444] font-redaction">{data.text}</p>
           {mediaUrl && (

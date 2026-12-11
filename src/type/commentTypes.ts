@@ -1,5 +1,7 @@
 export interface PostComment {
   id?: number | string;
+  user_id?: number;
+  post_id:number
   name?: string;
   full_name?: string;
   username?: string;

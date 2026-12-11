@@ -3,11 +3,12 @@ import type { PostsCommentResponse } from "../../type/commentTypes";
 
 const postCommentApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    postComment: builder.query<PostsCommentResponse, number>({
-      query: (id) => ({
+    postComment: builder.query<PostsCommentResponse, number | string>({
+      query: (id: number | string) => ({
         url: `posts/${id}/comments`,
         method: "GET",
       }),
+      providesTags: ["post"],
     }),
   }),
 });
