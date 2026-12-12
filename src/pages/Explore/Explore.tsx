@@ -9,7 +9,7 @@ const navLinkStyle = ({ isActive }: { isActive: boolean }) => {
 export default function Explore() {
   return (
     <div>
-      <div className="p-4">
+      <div className="p-4 pb-0 border-b">
         <div className="relative">
           <IoSearchOutline
             aria-hidden="true"
@@ -17,7 +17,7 @@ export default function Explore() {
           />
           <Input className="pl-9 py-5 rounded-3xl" placeholder="Search" />
         </div>
-        <div className="flex justify-between p-2 pt-4 ">
+        <div className="flex justify-between pt-4 ">
           <NavLink to={"explore"} className={navLinkStyle}>
             Explore
           </NavLink>
