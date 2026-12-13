@@ -38,8 +38,6 @@ export default function Profile({
     }
   }
 
-  console.log(userData);
-
   const tabClassName = ({ isActive }: { isActive: boolean }) =>
     `flex-1 border-b-2 px-4 py-4 text-center font-medium transition-colors ${
       isActive

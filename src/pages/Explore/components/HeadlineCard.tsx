@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
 import type { HashtagPost } from "../../../apiSlice/search/hashtagsPostApi";
 
@@ -23,10 +23,19 @@ function getRelativeTime(dateString: string) {
 }
 
 export default function HeadlineCard({ post, category }: HeadlineCardProps) {
+  const navigate = useNavigate();
+  const handleCardClick = () => {
+    navigate(`/posts/${post.id}`);
+  };
+  const stop = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>) =>
+    e.stopPropagation();
   const isVideo = post.media_type?.startsWith("video") ?? false;
 
   return (
-    <article className="flex min-h-32 items-center justify-between gap-4 border-b px-4 py-4">
+    <div
+      onClick={handleCardClick}
+      className="flex min-h-32 items-center justify-between gap-4 border-b px-4 py-4 cursor-pointer hover:bg-gray-50"
+    >
       <div className="min-w-0 flex-1">
         <Link
           to={`/posts/${post.id}`}
@@ -36,7 +45,11 @@ export default function HeadlineCard({ post, category }: HeadlineCardProps) {
         </Link>
 
         <div className="mt-2 flex items-center gap-2 text-sm">
-          <Link to={`/user/${post.user_id}`} className="shrink-0">
+          <Link
+            to={`/user/${post.user_id}`}
+            className="shrink-0"
+            onClick={stop}
+          >
             {post.avatar ? (
               <img
                 src={post.avatar}
@@ -47,7 +60,11 @@ export default function HeadlineCard({ post, category }: HeadlineCardProps) {
               <FaUserCircle aria-hidden="true" className="text-[32px]" />
             )}
           </Link>
-          <Link to={`/user/${post.user_id}`} className="flex flex-col">
+          <Link
+            to={`/user/${post.user_id}`}
+            className="flex flex-col"
+            onClick={stop}
+          >
             <p className="font-semibold">{post.name}</p>
             <p className="text-[13px] text-gray-700">@{post.username}</p>
           </Link>
@@ -79,6 +96,6 @@ export default function HeadlineCard({ post, category }: HeadlineCardProps) {
           )}
         </Link>
       )}
-    </article>
+    </div>
   );
 }
