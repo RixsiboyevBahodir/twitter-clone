@@ -13,8 +13,11 @@ import { FaUserCircle } from "react-icons/fa";
 import { BsThreeDots } from "react-icons/bs";
 import { NavLink, useLocation } from "react-router-dom";
 import CreatePostModal from "../post/CreatePostModal";
+import { useNotificationQuery } from "../../apiSlice/notification/notificationApi";
 
 export default function Sidebar() {
+  const { data: notification } = useNotificationQuery();
+  const notificationCount = notification?.length ?? 0;
   const location = useLocation();
   const isHomeActive = location.pathname.startsWith("/home");
 
@@ -40,6 +43,13 @@ export default function Sidebar() {
         <NavLink to={"/notifications"} className={navLinkStyle}>
           <IoMdNotificationsOutline className="text-2xl" />
           <p className="font-medium text-[17px]">Notifications</p>
+          {notificationCount > 0 && (
+            <span
+              className="ml-auto inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-xs font-semibold leading-none text-white"
+            >
+              {notificationCount > 99 ? "99+" : notificationCount}
+            </span>
+          )}
         </NavLink>
         <NavLink to={"/follow"} className={navLinkStyle}>
           <FiUserPlus className="text-2xl" />
