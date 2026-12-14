@@ -1,7 +1,7 @@
 import { useHashtagsTrendingQuery } from "../../../apiSlice/search/hashtagsTrendingApi";
 
 export default function Trending() {
-  const { data, isLoading, isError } = useHashtagsTrendingQuery();
+  const { data, isLoading } = useHashtagsTrendingQuery();
 
   if (isLoading) {
     return (
