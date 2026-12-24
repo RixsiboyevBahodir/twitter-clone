@@ -9,6 +9,12 @@ export interface UserSummary {
   bio?: string | null;
 }
 
+export interface RecommendedUser extends UserSummary {
+  bio: string | null;
+  followers_count: number;
+  followed_by_count: number;
+}
+
 export interface AuthenticatedUser {
   id: number;
   phone: string;

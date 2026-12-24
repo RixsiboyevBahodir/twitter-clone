@@ -1,12 +1,14 @@
+import type { NotificationCountResponse } from "../../type/notificationTypes";
 import { apiSlice } from "../apiSlice";
 
 const notificationCountApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    notificationCount: builder.query<any[], void>({
+    notificationCount: builder.query<NotificationCountResponse, void>({
       query: () => ({
         url: "notifications/unread-count",
         method: "GET",
       }),
+      providesTags: ["Notification"],
     }),
   }),
 });

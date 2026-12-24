@@ -3,7 +3,10 @@ import NotificationsCard from "./components/NotificationsCard";
 
 export default function Notifications() {
   const { data: notification } = useNotificationQuery();
-  const notificationCount = notification?.length ?? 0;
+  const notificationCount =
+    notification?.filter((n) => !n.is_read).length ?? 0;
+
+  console.log(notification)
 
   return (
     <div className="min-h-full">

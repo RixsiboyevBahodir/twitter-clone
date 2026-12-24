@@ -7,8 +7,8 @@ const notificationApi = apiSlice.injectEndpoints({
       query: () => ({
         url: "notifications",
         method: "GET",
-        providesTags: ["Notification"],
       }),
+      providesTags: ["Notification"],
     }),
   }),
 });

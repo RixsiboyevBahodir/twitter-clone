@@ -1,18 +1,37 @@
 import { FaRegComment } from "react-icons/fa";
-import { IoCheckmarkOutline } from "react-icons/io5";
+import { IoCheckmarkDoneOutline, IoCheckmarkOutline } from "react-icons/io5";
 import type { Notifications } from "../../../type/notificationTypes";
 import { LuRepeat2 } from "react-icons/lu";
 import { FiHeart, FiUserPlus } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
+import { useNotificationReadMutation } from "../../../apiSlice/notification/notificationReadApi";
 
 export default function NotificationsCard({
   notification,
 }: {
   notification: Notifications;
 }) {
+  const navigate = useNavigate();
+  const [notificationRead] = useNotificationReadMutation();
   const createdAt = new Date(notification.created_at);
 
+  const handleClick = () => {
+    if (!notification.is_read) {
+      notificationRead(notification.id);
+    }
+
+    if (notification.type === "follow") {
+      navigate(`/user/${notification.sender_id}`);
+    } else if (notification.post_id) {
+      navigate(`/posts/${notification.post_id}`);
+    }
+  };
+
   return (
-    <div className="p-4 flex items-center justify-between border-b hover:bg-gray-50 cursor-pointer">
+    <div
+      onClick={handleClick}
+      className="p-4 flex items-center justify-between border-b hover:bg-gray-50 cursor-pointer"
+    >
       <div className="flex items-center gap-5">
         {notification.type === "comment" && (
           <FaRegComment className="text-xl" />
@@ -33,7 +52,11 @@ export default function NotificationsCard({
           {notification.type === "follow" && "started following you."}
         </p>
       </div>
-      <IoCheckmarkOutline className="box-content rounded-full border border-black p-0.5 text-[14px]" />
+      {notification.is_read ? (
+        <IoCheckmarkDoneOutline className="box-content rounded-full border border-black p-0.5 text-[14px]" />
+      ) : (
+        <IoCheckmarkOutline className="box-content rounded-full border border-black p-0.5 text-[14px]" />
+      )}
     </div>
   );
 }

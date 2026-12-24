@@ -17,7 +17,8 @@ import { useNotificationQuery } from "../../apiSlice/notification/notificationAp
 
 export default function Sidebar() {
   const { data: notification } = useNotificationQuery();
-  const notificationCount = notification?.length ?? 0;
+  const notificationCount =
+    notification?.filter((n) => !n.is_read).length ?? 0;
   const location = useLocation();
   const isHomeActive = location.pathname.startsWith("/home");
 

@@ -9,3 +9,7 @@ export interface Notifications {
   sender_username: string;
   type: string;
 }
+
+export interface NotificationCountResponse {
+  unread_count: number;
+}
