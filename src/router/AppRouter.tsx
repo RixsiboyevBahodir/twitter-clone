@@ -4,6 +4,8 @@ import Auth from "../pages/auth/Auth";
 import MainLayout from "../components/layout/MainLayout";
 import Notifications from "../pages/notifications/Notifications";
 import Follow from "../pages/follow/Follow";
+import TopUser from "../pages/follow/page/TopUser";
+import NetWork from "../pages/follow/page/NetWork";
 import Chat from "../pages/chat/Chat";
 import Calls from "../pages/calls/Calls";
 import Grok from "../pages/grok/Grok";
@@ -55,7 +57,11 @@ export default function AppRouter() {
           <Route path="entertainment" element={<Entertainment />} />
         </Route>
         <Route path="/notifications" element={<Notifications />} />
-        <Route path="/follow" element={<Follow />} />
+        <Route path="/follow" element={<Follow />}>
+          <Route index element={<Navigate to="recommendation" replace />} />
+          <Route path="recommendation" element={<TopUser />} />
+          <Route path="networking" element={<NetWork />} />
+        </Route>
         <Route path="/history" element={<History />} />
         <Route path="/profile" element={<ProfileOutlet />}>
           <Route index element={<Navigate to="main" replace />} />
@@ -65,7 +71,7 @@ export default function AppRouter() {
             <Route path="reposts" element={<Reposts />} />
           </Route>
         </Route>
-        <Route path="/posts/:postId" element={<PostDetail/>}/>
+        <Route path="/posts/:postId" element={<PostDetail />} />
       </Route>
       <Route element={<MainLayout showRightSidebar={false} />}>
         <Route path="/chat" element={<Chat />} />

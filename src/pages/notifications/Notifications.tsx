@@ -6,8 +6,6 @@ export default function Notifications() {
   const notificationCount =
     notification?.filter((n) => !n.is_read).length ?? 0;
 
-  console.log(notification)
-
   return (
     <div className="min-h-full">
       <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white/90 px-5 py-4 backdrop-blur-md">

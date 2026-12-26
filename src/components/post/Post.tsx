@@ -1,4 +1,5 @@
 import { FaHeart, FaRegBookmark, FaUserCircle } from "react-icons/fa";
+import { FaBookmark } from "react-icons/fa";
 import { FiHeart } from "react-icons/fi";
 import { LuRepeat2 } from "react-icons/lu";
 import { MdBarChart, MdVerified } from "react-icons/md";
@@ -15,6 +16,10 @@ import { usePostsUnrepostMutation } from "../../apiSlice/posts/postsUnrepostApi"
 import { BiRepeat } from "react-icons/bi";
 import PostCommentDropdown from "./PostCommentDropdown";
 import { Link, useNavigate } from "react-router-dom";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useSaveQuery } from "../../apiSlice/save/saveApi";
+import { useSavePostByIdMutation } from "../../apiSlice/save/savePostByIdApi";
+import { useSavePostDeleteByIdMutation } from "../../apiSlice/save/savePostDeleteByIdApi";
 import type { MouseEvent } from "react";
 
 interface IPostProps {
@@ -49,6 +54,14 @@ export default function Post({ post }: IPostProps) {
     ? (reposts?.usernames.includes(user?.username) ?? false)
     : false;
 
+  const [savePost, { isLoading: isSaving }] = useSavePostByIdMutation();
+  const [unsavePost, { isLoading: isUnsaving }] =
+    useSavePostDeleteByIdMutation();
+  const { data: savedPosts, isFetching: isFetchingSaved } = useSaveQuery(
+    user ? undefined : skipToken,
+  );
+  const isSaved = savedPosts?.some((saved) => saved.id === post.id) ?? false;
+
   const handleCardClick = () => {
     navigate(`/posts/${post.id}`);
   };
@@ -75,6 +88,18 @@ export default function Post({ post }: IPostProps) {
         await postRepostId(post.id).unwrap();
       }
       await refetchReposts();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleSave = async () => {
+    try {
+      if (isSaved) {
+        await unsavePost(post.id).unwrap();
+      } else {
+        await savePost(post.id).unwrap();
+      }
     } catch (error) {
       console.error(error);
     }
@@ -190,10 +215,18 @@ export default function Post({ post }: IPostProps) {
           </button>
           <div className="flex items-center gap-2">
             <button
-              onClick={stop}
+              onClick={(e) => {
+                stop(e);
+                handleSave();
+              }}
+              disabled={!user || isFetchingSaved || isSaving || isUnsaving}
               className="hover:text-blue-500 cursor-pointer transition-all duration-200"
             >
-              <FaRegBookmark className="text-[16px]" />
+              {isSaved ? (
+                <FaBookmark className="text-blue-500 text-[16px]" />
+              ) : (
+                <FaRegBookmark className="text-[16px]" />
+              )}
             </button>
             <button
               onClick={stop}

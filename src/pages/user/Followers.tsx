@@ -1,5 +1,5 @@
 import { useUserFollowersQuery } from "../../apiSlice/user/userFollowersApi";
-import UserCard from "./UserCard";
+import FollowCard from "../../components/FollowCard";
 import { useParams } from "react-router-dom";
 
 export default function Followers({ userId: propUserId }: { userId?: number }) {
@@ -13,9 +13,16 @@ export default function Followers({ userId: propUserId }: { userId?: number }) {
   if (!data?.length) return <p>No followers yet.</p>;
 
   return (
-    <div className="p-4">
+    <div>
       {data.map((user) => (
-        <UserCard key={user.id} user={user} />
+        <FollowCard
+          key={user.id}
+          avatar={user.avatar}
+          name={user.name}
+          username={user.username}
+          bio={user.bio}
+          isVerified={user.is_verified}
+        />
       ))}
     </div>
   );

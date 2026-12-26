@@ -3,9 +3,12 @@ import { apiSlice } from "../apiSlice";
 
 const recommendationsTopUsersApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    recommendationsTopUser: builder.query<RecommendedUser[], void>({
-      query: () => ({
-        url: `users/recommendations/top-creators?period=month&limit=10`,
+    recommendationsTopUser: builder.query<
+      RecommendedUser[],
+      { period: string; limit: number }
+    >({
+      query: ({ period, limit }) => ({
+        url: `users/recommendations/top-creators?period=${period}&limit=${limit}`,
         method: "GET",
       }),
     }),
