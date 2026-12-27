@@ -23,7 +23,13 @@ export default function MainLayout({
   return (
     <div className="flex w-full min-h-screen">
       <Sidebar />
-      <main className="w-[50%] min-w-0 shrink-0 border h-screen overflow-y-scroll">
+      <main
+        className={`min-w-0 border h-screen ${
+          showRightSidebar
+            ? "w-[50%] shrink-0 overflow-y-scroll"
+            : "flex-1 overflow-y-auto"
+        }`}
+      >
         <Outlet />
       </main>
       {showRightSidebar && <RightSidebar />}

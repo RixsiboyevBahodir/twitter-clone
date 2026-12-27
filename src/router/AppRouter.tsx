@@ -6,7 +6,6 @@ import Notifications from "../pages/notifications/Notifications";
 import Follow from "../pages/follow/Follow";
 import TopUser from "../pages/follow/page/TopUser";
 import NetWork from "../pages/follow/page/NetWork";
-import Chat from "../pages/chat/Chat";
 import Calls from "../pages/calls/Calls";
 import Grok from "../pages/grok/Grok";
 import History from "../pages/history/History";
@@ -29,6 +28,7 @@ import MeProfile from "../pages/profile/MeProfile";
 import Followers from "../pages/user/Followers";
 import UserFollowing from "../pages/user/Following";
 import PostDetail from "../pages/postDetail/PostDetail ";
+import ChatWrapper from "../pages/chat/ChatWrapper";
 
 export default function AppRouter() {
   return (
@@ -74,7 +74,7 @@ export default function AppRouter() {
         <Route path="/posts/:postId" element={<PostDetail />} />
       </Route>
       <Route element={<MainLayout showRightSidebar={false} />}>
-        <Route path="/chat" element={<Chat />} />
+        <Route path="/chat" element={<ChatWrapper/>} />
         <Route path="/calls" element={<Calls />} />
         <Route path="/grok" element={<Grok />} />
       </Route>
