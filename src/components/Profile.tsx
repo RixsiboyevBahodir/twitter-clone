@@ -62,7 +62,22 @@ export default function Profile({
           </p>
         </div>
         <div className="bg-gray-400 w-full h-50 relative p-4">
-          <FaUserCircle className="text-[150px]  text-gray-700 border-3 absolute -bottom-15 border-white rounded-[50%]" />
+          {userData?.banner && (
+            <img
+              src={userData.banner}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          {userData?.avatar ? (
+            <img
+              src={userData.avatar}
+              alt={userData.name}
+              className="absolute -bottom-15 size-37.5 rounded-full border-3 border-white bg-white object-cover"
+            />
+          ) : (
+            <FaUserCircle className="text-[150px]  text-gray-700 border-3 absolute -bottom-15 border-white rounded-[50%]" />
+          )}
           {isOwnProfile && "phone" in userData && (
             <ProfileModal profile={userData} />
           )}

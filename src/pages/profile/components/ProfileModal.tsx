@@ -30,6 +30,8 @@ export function ProfileModal({ profile }: ProfileModalProps) {
     const username = formData.get("username")?.toString();
     const bio = formData.get("bio")?.toString();
     const phone = formData.get("phone")?.toString();
+    const avatar = formData.get("avatar")?.toString();
+    const banner = formData.get("banner")?.toString();
     const verified = formData.get("verified") === "on";
 
     try {
@@ -39,6 +41,8 @@ export function ProfileModal({ profile }: ProfileModalProps) {
         bio,
         phone,
         is_verified: verified,
+        avatar,
+        banner,
       }).unwrap();
     } catch (error) {
       const isUnauthorized =
@@ -142,6 +146,28 @@ export function ProfileModal({ profile }: ProfileModalProps) {
               inputMode="tel"
               defaultValue={profile?.phone}
               placeholder="+998 90 123 45 67"
+            />
+          </div>
+          <div className="grid gap-1.5">
+            <label htmlFor="profile-avatar" className="text-sm font-medium">
+              Avatar URL
+            </label>
+            <Input
+              id="profile-avatar"
+              name="avatar"
+              defaultValue={profile?.avatar ?? ""}
+              placeholder="https://example.com/avatar.jpg"
+            />
+          </div>
+          <div className="grid gap-1.5">
+            <label htmlFor="profile-banner" className="text-sm font-medium">
+              Banner URL
+            </label>
+            <Input
+              id="profile-banner"
+              name="banner"
+              defaultValue={profile?.banner ?? ""}
+              placeholder="https://example.com/banner.jpg"
             />
           </div>
           <div className="flex items-center gap-2">

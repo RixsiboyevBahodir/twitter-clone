@@ -62,9 +62,11 @@ export interface UserProfileResponse extends UserSummary {
   following_count: number;
   posts_count: number;
   posts: PostResponse | PostResponse[];
+  banner?: string | null;
 }
 
 export interface UserByIdResponse extends UserSummary {
+  banner?: string | null;
   created_at?: string;
   followers_count?: number;
   following_count?: number;
@@ -73,7 +75,7 @@ export interface UserByIdResponse extends UserSummary {
 
 export type ProfileModalUser = Pick<
   UserProfileResponse,
-  "name" | "username" | "bio" | "phone" | "is_verified"
+  "name" | "username" | "bio" | "phone" | "is_verified" | "avatar" | "banner"
 >;
 
 export interface ProfileModalProps {
@@ -86,6 +88,8 @@ export interface UpdateUserInfoRequest {
   bio?: string | null;
   phone?: string;
   is_verified?: boolean;
+  avatar?: string | null;
+  banner?: string | null;
 }
 
 export interface UserPostResponse extends PostCardData {
