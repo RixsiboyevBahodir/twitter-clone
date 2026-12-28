@@ -74,7 +74,7 @@ export default function AppRouter() {
         <Route path="/posts/:postId" element={<PostDetail />} />
       </Route>
       <Route element={<MainLayout showRightSidebar={false} />}>
-        <Route path="/chat" element={<ChatWrapper/>} />
+        <Route path="/chat/:id?" element={<ChatWrapper/>}/>
         <Route path="/calls" element={<Calls />} />
         <Route path="/grok" element={<Grok />} />
       </Route>

@@ -1,56 +1,53 @@
-import ChatAvatar from "./ChatAvatar";
-
-type ChatUserCardProps = {
-  name: string;
-  avatar?: string | null;
-  lastMessage: string | null;
-  time: string | null;
-  unreadCount?: number;
-  isActive?: boolean;
-  isOnline?: boolean;
-};
+import { FaUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 export default function ChatUserCard({
   name,
-  avatar,
   lastMessage,
-  time,
-  unreadCount = 0,
-  isActive,
   isOnline,
-}: ChatUserCardProps) {
+  count,
+  time,
+  id,
+}: {
+  name: string;
+  lastMessage: string | null;
+  isOnline: boolean;
+  count: number;
+  time: string | null;
+  id: number;
+}) {
+  const navigate = useNavigate();
+
   return (
     <button
-      className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl p-2.5 text-left transition-colors ${
-        isActive ? "bg-gray-100" : "hover:bg-gray-50"
-      }`}
+      className="flex cursor-pointer gap-2 hover:bg-gray-100 px-3 py-1 text-left"
+      onClick={() => navigate(`/chat/${id}`)}
     >
-      <ChatAvatar avatar={avatar} isOnline={isOnline} />
+      <div className="relative">
+        <FaUserCircle className="text-[150px] text-gray-500 size-12" />
+        <p
+          className={`absolute top-8 right-0.5 w-4 h-4 rounded-full ${isOnline ? `bg-green-600` : `bg-gray-400`}  border-2 border-white`}
+        ></p>
+      </div>
       <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <p className="truncate text-[15px] font-semibold">{name}</p>
-          <span className="shrink-0 text-[13px] text-gray-500">
-            {time &&
-              new Date(time).toLocaleTimeString([], {
-                hour: "numeric",
-                minute: "2-digit",
-              })}
-          </span>
-        </div>
-        <div className="mt-0.5 flex items-center justify-between gap-2">
-          <p
-            className={`truncate text-[14px] ${
-              unreadCount > 0 ? "font-semibold" : "text-gray-500"
-            }`}
-          >
-            {lastMessage}
+        <p className="truncate text-[15px] font-semibold">{name}</p>
+        <p className="truncate text-[14px]">{lastMessage}</p>
+      </div>
+      <div className="flex flex-col items-end">
+        <p className="text-[13px] text-gray-500">
+          {time &&
+            new Date(time).toLocaleTimeString([], {
+              hour: "numeric",
+              minute: "2-digit",
+            })}
+        </p>
+        {count > 0 ? (
+          <p className="bg-blue-500 px-2 py-0.5 rounded-full text-white text-[12px]">
+            {count}
           </p>
-          {unreadCount > 0 && (
-            <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-sky-500 px-1.5 text-xs font-semibold text-white">
-              {unreadCount}
-            </span>
-          )}
-        </div>
+        ) : (
+          ""
+        )}
       </div>
     </button>
   );

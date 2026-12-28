@@ -3,7 +3,7 @@ import type { Message } from "../../type/messageTypes";
 
 const getMessagesByIdApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    getMessagesById: builder.query<Message[], number>({
+    getMessagesById: builder.query<Message[], number | string>({
       query: (id) => ({
         url: `/conversations/${id}/messages`,
         method: "GET",
