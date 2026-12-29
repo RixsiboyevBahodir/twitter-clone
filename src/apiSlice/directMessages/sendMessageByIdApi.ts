@@ -9,6 +9,7 @@ const sendMessageByIdApi = apiSlice.injectEndpoints({
         method: "POST",
         body: { text },
       }),
+      invalidatesTags: ["Messages", "ChatMessages"],
     }),
   }),
 });

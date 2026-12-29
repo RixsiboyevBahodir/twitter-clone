@@ -8,6 +8,7 @@ const getMessagesByIdApi = apiSlice.injectEndpoints({
         url: `/conversations/${id}/messages`,
         method: "GET",
       }),
+      providesTags: ["ChatMessages"],
     }),
   }),
 });

@@ -1,4 +1,4 @@
-import { useHashtagsPostQuery } from "../../../apiSlice/search/hashtagsPostApi";
+import { useHashtagsPostQuery } from "../../../apiSlice/hashtags/hashtagsPostApi";
 import HeadlineCard from "../components/HeadlineCard";
 
 export default function Entertainment() {

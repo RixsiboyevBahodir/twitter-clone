@@ -80,6 +80,6 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["post", "user", "Notification", "Messages"],
+  tagTypes: ["post", "user", "Notification", "Messages", "ChatMessages"],
   endpoints: () => ({}),
 });

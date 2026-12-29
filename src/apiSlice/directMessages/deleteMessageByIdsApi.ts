@@ -8,6 +8,7 @@ const deleteMessageByIdsApi = apiSlice.injectEndpoints({
         url: `/conversations/${id}/messages/${messageId}`,
         method: "DELETE",
       }),
+      invalidatesTags: ["Messages", "ChatMessages"],
     }),
   }),
 });

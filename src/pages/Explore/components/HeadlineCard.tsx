@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import { FaUserCircle } from "react-icons/fa";
-import type { HashtagPost } from "../../../apiSlice/search/hashtagsPostApi";
+import type { HashtagPost } from "../../../apiSlice/hashtags/hashtagsPostApi";
 
 interface HeadlineCardProps {
   post: HashtagPost;
