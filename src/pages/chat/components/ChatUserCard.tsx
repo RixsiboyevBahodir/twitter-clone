@@ -36,10 +36,7 @@ export default function ChatUserCard({
       <div className="flex flex-col items-end">
         <p className="text-[13px] text-gray-500">
           {time &&
-            new Date(time).toLocaleTimeString([], {
-              hour: "numeric",
-              minute: "2-digit",
-            })}
+            new Date(time).toLocaleDateString("uz-UZ")}
         </p>
         {count > 0 ? (
           <p className="bg-blue-500 px-2 py-0.5 rounded-full text-white text-[12px]">
