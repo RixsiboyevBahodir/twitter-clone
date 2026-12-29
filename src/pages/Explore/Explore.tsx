@@ -1,5 +1,4 @@
-import { Input } from "../../components/ui/input";
-import { IoSearchOutline } from "react-icons/io5";
+import SearchBox from "../../components/search/SearchBox";
 import { NavLink, Outlet } from "react-router-dom";
 
 const navLinkStyle = ({ isActive }: { isActive: boolean }) => {
@@ -10,13 +9,7 @@ export default function Explore() {
   return (
     <div>
       <div className="p-4 pb-0 border-b">
-        <div className="relative">
-          <IoSearchOutline
-            aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground "
-          />
-          <Input className="pl-9 py-5 rounded-3xl" placeholder="Search" />
-        </div>
+        <SearchBox searchType="all" />
         <div className="flex justify-between pt-4 ">
           <NavLink to={"explore"} className={navLinkStyle}>
             Explore
