@@ -1,4 +1,5 @@
 import { LuMessageCirclePlus } from "react-icons/lu";
+import NewChatModal from "./components/NewChatModal";
 
 export default function StartConversation() {
   return (
@@ -8,11 +9,7 @@ export default function StartConversation() {
       <p className="mt-2 max-w-xs text-[15px] text-gray-500">
         Choose from your existing conversations, or start a new one.
       </p>
-      <button
-        className="mt-6 cursor-pointer rounded-full bg-sky-500 px-6 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-sky-600"
-      >
-        New chat
-      </button>
+      <NewChatModal />
     </div>
   );
 }

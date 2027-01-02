@@ -13,4 +13,4 @@ const searchUsersApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const { useLazySearchUsersQuery } = searchUsersApi;
+export const { useSearchUsersQuery, useLazySearchUsersQuery } = searchUsersApi;

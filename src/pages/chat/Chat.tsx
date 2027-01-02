@@ -1,5 +1,5 @@
 import { skipToken } from "@reduxjs/toolkit/query";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { useGetMessagesByIdQuery } from "../../apiSlice/directMessages/getMessagesByIdApi";
 import { useConversationsQuery } from "../../apiSlice/directMessages/conversationsApi";
 import useAuthStore from "../../store/authLocalStorage";
@@ -8,14 +8,19 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import ChatHeader from "./components/ChatHeader";
 import MessageBubble from "./components/MessageBubble";
 import MessageInput from "./components/MessageInput";
+import type { Conversation } from "../../type/messageTypes";
 
 export default function Chat() {
   const { id } = useParams();
+  const location = useLocation();
   const messagesRef = useRef<HTMLDivElement>(null);
   const { data: messages } = useGetMessagesByIdQuery(id ?? skipToken);
   const [markAsRead] = useMarkAsReadByIdMutation();
   const { data: conversations } = useConversationsQuery();
-  const user = conversations?.find((c: any) => c.id === Number(id));
+  // The list omits conversations without messages, so a new chat comes from NewChatModal.
+  const user: Conversation | undefined =
+    conversations?.find((c) => c.id === Number(id)) ??
+    location.state?.conversation;
   const userId = useAuthStore((state) => state.user?.id);
   console.log(messages);
 
