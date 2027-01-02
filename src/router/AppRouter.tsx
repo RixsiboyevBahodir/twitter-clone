@@ -14,6 +14,7 @@ import Following from "../pages/home/pages/following/Following";
 import Explore from "../pages/Explore/Explore";
 import DefaultExplore from "../pages/Explore/pages/DefaultExplore";
 import Trending from "../pages/Explore/pages/Trending";
+import HashtagPosts from "../pages/hashtag/HashtagPosts";
 import News from "../pages/Explore/pages/News";
 import Sports from "../pages/Explore/pages/Sports";
 import Entertainment from "../pages/Explore/pages/Entertainment";
@@ -52,6 +53,7 @@ export default function AppRouter() {
           <Route index element={<Navigate to="explore" replace />} />
           <Route path="explore" element={<DefaultExplore />} />
           <Route path="trending" element={<Trending />} />
+          <Route path="trending/:tag" element={<HashtagPosts />} />
           <Route path="news" element={<News />} />
           <Route path="sports" element={<Sports />} />
           <Route path="entertainment" element={<Entertainment />} />

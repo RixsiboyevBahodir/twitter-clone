@@ -9,10 +9,9 @@ import { RiGrokAiFill } from "react-icons/ri";
 import { FaRegBookmark } from "react-icons/fa";
 import { FaRegCircleUser } from "react-icons/fa6";
 import { CgMoreO } from "react-icons/cg";
-import { FaUserCircle } from "react-icons/fa";
-import { BsThreeDots } from "react-icons/bs";
 import { NavLink, useLocation } from "react-router-dom";
 import CreatePostModal from "../post/CreatePostModal";
+import SidebarUser from "./SidebarUser";
 import { useNotificationQuery } from "../../apiSlice/notification/notificationApi";
 
 export default function Sidebar() {
@@ -82,14 +81,7 @@ export default function Sidebar() {
         </span>
       </div>
       <CreatePostModal />
-      <div className="flex items-center gap-3 absolute bottom-5">
-        <FaUserCircle className="text-4xl" />
-        <span>
-          <p className="font-medium text-[14px]">Rixsiboyev Bahodir</p>
-          <p className="text-[12px]">@Rixsiboyev85757</p>
-        </span>
-        <BsThreeDots />
-      </div>
+      <SidebarUser />
     </div>
   );
 }
